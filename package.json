@@ -1,9 +1,10 @@
+
 {
   "name": "qa-bootcamp-week2-starter",
   "private": true,
   "scripts": {
     "check": "tsx scripts/check.ts",
-    "test": "playwright test --pass-with-no-tests"
+    "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
@@ -13,3 +14,4 @@
     "typescript": "7.0.2"
   }
 }
+
