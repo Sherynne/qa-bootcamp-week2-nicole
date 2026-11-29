@@ -70,6 +70,38 @@ Run these steps in order from a terminal.
 - `npm run check`: checks your `.env` and that you can reach the Toolshop API.
 - `npm test`: runs the Playwright tests in `tests/`.
 
+# Week 2 – Day 6: TypeScript Basics
+
+## TypeScript Exercises
+
+The `src/ts-basics/` folder contains exercises covering:
+- Type aliases
+- Functions
+- Objects
+- Optional chaining
+- Tuples
+- Union types
+
+## Profile Validator
+
+The `src/ts-basics/profile-validator.ts` file defines a `UserProfile` type and an `isNotified()` function.
+
+The function checks whether notifications are enabled and safely returns `false` when settings or notification properties are missing.
+
+**How to run:**
+
+```bash
+npx tsx src/ts-basics/profile-validator.ts
+```
+
+**Expected output:**
+
+```text
+User 1: true
+User 2: false
+User 3: false
+```
+
 # Week 2 Day 7 – Toolshop UI Testing
 
 ## Project Overview
@@ -114,35 +146,50 @@ npx playwright show-report
 All three UI test scenarios passed in the latest test run.
 
 ---
+# Week 2 – Day 8: Playwright UI and API Testing
 
-# Week 2 – Day 6: TypeScript Basics
+## 1. API Testing
+- Created an API test using Playwright's `request` fixture.
+- Sent a GET request to the Toolshop API.
+- Added assertions to validate the HTTP response status and response data.
 
-## TypeScript Exercises
+## 2. Page Object Model (POM)
+- Created `pages/search-page.ts`.
+- Implemented a reusable `SearchPage` class using TypeScript and Playwright.
+- Defined locators for the search input, search button, product cards, and no-results message.
+- Implemented reusable methods for opening the application, searching for products, and validating search results.
 
-The `src/ts-basics/` folder contains exercises covering:
-- Type aliases
-- Functions
-- Objects
-- Optional chaining
-- Tuples
-- Union types
+## 3. Search Test Using Page Object Model
+**File:** `tests/search.spec.ts`
 
-## Profile Validator
+- Created a test for searching for an unavailable product using the search term `fork jembe`.
+- Instantiated the `SearchPage` class.
+- Reused the `open()`, `searchFor()`, `expectNoResultsMessage()`, and `expectNoProductsListed()` methods.
+- Used Playwright assertions to validate the search outcome.
 
-The `src/ts-basics/profile-validator.ts` file defines a `UserProfile` type and an `isNotified()` function.
+## 4. Toolshop UI Tests
+**File:** `tests/toolshop.spec.ts`
 
-The function checks whether notifications are enabled and safely returns `false` when settings or notification properties are missing.
+Implemented UI tests against the Toolshop application with known bugs:
 
-**How to run:**
+- **Home page title:** Verified the expected page title.
+- **Product search:** Searched for `pliers` and validated that returned product names contain the search term.
+- **Search completion:** Used the `search_completed` attribute and searched-results heading to verify that results had loaded.
+- **Invalid login:** Submitted invalid credentials and verified that the application displayed an error message.
 
-```bash
-npx tsx src/ts-basics/profile-validator.ts
-```
+## 5. Playwright Features Practised
+- `test.describe()` for grouping related tests.
+- `expect()` assertions and configured timeouts.
+- Role-based locators using `getByRole()`.
+- Text and placeholder-based locators.
+- CSS attribute selectors.
+- Locator filtering and iteration.
+- Asynchronous UI validation.
 
-**Expected output:**
+## Tools and Technologies
+- Visual Studio Code
+- Playwright
+- TypeScript
+- REST API
+- Git and GitHub
 
-```text
-User 1: true
-User 2: false
-User 3: false
-```
