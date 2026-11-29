@@ -115,34 +115,49 @@ All three UI test scenarios passed in the latest test run.
 
 ---
 
-# Week 2 – Day 6: TypeScript Basics
+# Week 2 – Day 8: Playwright UI and API Testing
 
-## TypeScript Exercises
+## 1. API Testing
+- Created an API test using Playwright's `request` fixture.
+- Sent a GET request to the Toolshop API.
+- Added assertions to validate the HTTP response status and response data.
 
-The `src/ts-basics/` folder contains exercises covering:
-- Type aliases
-- Functions
-- Objects
-- Optional chaining
-- Tuples
-- Union types
+## 2. Page Object Model (POM)
+- Created `pages/search-page.ts`.
+- Implemented a reusable `SearchPage` class using TypeScript and Playwright.
+- Defined locators for the search input, search button, product cards, and no-results message.
+- Implemented reusable methods for opening the application, searching for products, and validating search results.
 
-## Profile Validator
+## 3. Search Test Using Page Object Model
+**File:** `tests/search.spec.ts`
 
-The `src/ts-basics/profile-validator.ts` file defines a `UserProfile` type and an `isNotified()` function.
+- Created a test for searching for an unavailable product using the search term `fork jembe`.
+- Instantiated the `SearchPage` class.
+- Reused the `open()`, `searchFor()`, `expectNoResultsMessage()`, and `expectNoProductsListed()` methods.
+- Used Playwright assertions to validate the search outcome.
 
-The function checks whether notifications are enabled and safely returns `false` when settings or notification properties are missing.
+## 4. Toolshop UI Tests
+**File:** `tests/toolshop.spec.ts`
 
-**How to run:**
+Implemented UI tests against the Toolshop application with known bugs:
 
-```bash
-npx tsx src/ts-basics/profile-validator.ts
-```
+- **Home page title:** Verified the expected page title.
+- **Product search:** Searched for `pliers` and validated that returned product names contain the search term.
+- **Search completion:** Used the `search_completed` attribute and searched-results heading to verify that results had loaded.
+- **Invalid login:** Submitted invalid credentials and verified that the application displayed an error message.
 
-**Expected output:**
+## 5. Playwright Features Practised
+- `test.describe()` for grouping related tests.
+- `expect()` assertions and configured timeouts.
+- Role-based locators using `getByRole()`.
+- Text and placeholder-based locators.
+- CSS attribute selectors.
+- Locator filtering and iteration.
+- Asynchronous UI validation.
 
-```text
-User 1: true
-User 2: false
-User 3: false
-```
+## Tools and Technologies
+- Visual Studio Code
+- Playwright
+- TypeScript
+- REST API
+- Git and GitHub
