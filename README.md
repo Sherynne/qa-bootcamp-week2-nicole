@@ -69,3 +69,112 @@ Run these steps in order from a terminal.
 
 - `npm run check`: checks your `.env` and that you can reach the Toolshop API.
 - `npm test`: runs the Playwright tests in `tests/`.
+
+# Week 2 – Day 6: TypeScript Basics
+
+## TypeScript Exercises
+
+The `src/ts-basics/` folder contains exercises covering:
+- Type aliases
+- Functions
+- Objects
+- Optional chaining
+- Tuples
+- Union types
+
+## Profile Validator
+
+The `src/ts-basics/profile-validator.ts` file defines a `UserProfile` type and an `isNotified()` function.
+
+The function checks whether notifications are enabled and safely returns `false` when settings or notification properties are missing.
+
+**How to run:**
+
+```bash
+npx tsx src/ts-basics/profile-validator.ts
+```
+
+**Expected output:**
+
+```text
+User 1: true
+User 2: false
+User 3: false
+```
+
+# Week 2 Day 7 – Toolshop UI Testing
+
+## Project Overview
+This project contains three automated UI tests written using Playwright and TypeScript against the Practice Software Testing Toolshop application.
+
+## Application Under Test
+https://with-bugs.practicesoftwaretesting.com/
+
+## Test Scenarios
+
+| # | Test Scenario | Expected Result |
+|---|---|---|
+| 1 | Verify homepage title | Homepage displays the expected title |
+| 2 | Search for pliers | All returned products contain "pliers" in their names |
+| 3 | Invalid login | Login is rejected with the message "Invalid email or password" |
+
+## Tools and Technologies
+- Playwright
+- TypeScript
+- Node.js
+- Git and GitHub
+
+## Running the Tests
+
+```bash
+npx playwright test tests/toolshop.spec.ts
+```
+
+Run with browser visible:
+
+```bash
+npx playwright test tests/toolshop.spec.ts --headed
+```
+
+View the HTML report:
+
+```bash
+npx playwright show-report
+```
+
+## Test Results
+All three UI test scenarios passed in the latest test run.
+
+---
+
+# Week 2 – Day 6: TypeScript Basics
+
+## TypeScript Exercises
+
+The `src/ts-basics/` folder contains exercises covering:
+- Type aliases
+- Functions
+- Objects
+- Optional chaining
+- Tuples
+- Union types
+
+## Profile Validator
+
+The `src/ts-basics/profile-validator.ts` file defines a `UserProfile` type and an `isNotified()` function.
+
+The function checks whether notifications are enabled and safely returns `false` when settings or notification properties are missing.
+
+**How to run:**
+
+```bash
+npx tsx src/ts-basics/profile-validator.ts
+```
+
+**Expected output:**
+
+```text
+User 1: true
+User 2: false
+User 3: false
+```
