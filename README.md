@@ -1,91 +1,86 @@
-# QA  – Playwright UI and API Testing
+# Week 2 – Day 10: UI & API Test Automation
 
 ## Overview
 
-This repository contains automated UI and API tests for the Practice Software Testing Toolshop application.
+Day 10 focused on selecting test cases for automation, applying the two automation gates, and implementing two tests using Playwright. The goal was to cover both UI and API testing while keeping the tests reliable, maintainable and easy to understand.
 
-The test suite uses Playwright and TypeScript to cover:
+## Test Case Selection
 
-- UI testing
-- Product search
-- Authentication
-- Page Object Model (POM)
-- REST API testing
-- Cart creation, product addition, and cleanup
-- Negative API testing
+I selected two cases for automation:
 
-## Prerequisites
+| Test Case | Description | Type |
+|---|---|---|
+| C1 | Search by product name | UI |
+| C4 | Add a product to a cart | API |
 
-- Node.js (LTS)
-- npm
-- Git
+I chose these cases because they cover two important shopping activities: finding a product and adding it to a cart. They also allowed me to practise both Page Object Model implementation and API testing.
 
-Clone the repository and enter its directory:
+The remaining cases were left out because of known application defects, overlapping coverage or limited value as separate automated tests.
 
-```bash
-git clone https://github.com/Sherynne/qa-bootcamp-week2-nicole.git
-cd qa-bootcamp-week2-nicole
-```
+## Automated Tests
 
-## Setup and Running Tests
+### C1 – Search by name (UI)
 
-### Step 1: Install dependencies and Chromium
+- Implemented using the Page Object Model.
+- Searches for products using the term `pliers`.
+- Checks that every displayed product name matches the search term.
+- Uses Playwright assertions and waits for the search response rather than fixed delays.
 
-```bash
-npm install
-npx playwright install chromium
-```
+**Files:**
+- `pages/ProductSearchPage.ts`
+- `tests/c1-search-by-name.spec.ts`
 
-### Step 2: Configure environment variables
+### C4 – Add to a cart (API)
 
-Copy `.env.example` to `.env`.
+- Uses Playwright's API request fixture.
+- Creates a new cart.
+- Retrieves a valid product ID from the product list.
+- Adds the product to the cart.
+- Retrieves the cart again to verify the product and quantity.
+- Deletes the created cart during cleanup.
 
-Windows PowerShell:
+**Files:**
+- `tests/C4-add-to-cart.spec.ts`
+- `tests/helpers/cartApi.ts`
 
-```powershell
-Copy-Item .env.example .env
-```
+## Flakiness Drill
 
-Mac/Linux:
+I also worked on identifying and fixing a flaky test.
 
-```bash
-cp .env.example .env
-```
+The drill included:
+- Running a deliberately broken test.
+- Observing how timing issues affect test results.
+- Comparing the fixed and unfixed implementations.
+- Using Playwright assertions instead of fixed waits.
 
-### Step 3: Run the complete test suite
+**Files:**
+- `tests/drill/drill-fixed.spec.ts`
+- `tests/drill/drill-unfixed.spec.ts`
+- `tests/drill/index.html`
 
-```bash
-npm test
-```
+## Failure Diagnosis
 
-## Project Structure
+I deliberately changed the C1 search button locator to an incorrect value to observe how the test would fail.
 
-```text
-pages/
-  search-page.ts
+Using the Playwright trace, I identified that the page loaded successfully and the Search button was visible, but the test was waiting for an incorrect locator. I classified this as a test failure rather than an application failure.
 
-tests/
-  toolshop.spec.ts
-  search.spec.ts
-  products-api.test.ts
-  cart-api.spec.ts
-```
+## Test Execution
 
-## Technologies
+The full Playwright suite passed before the intentional drill changes.
 
-- TypeScript
-- Playwright
-- REST API
-- Page Object Model
-- Git and GitHub
+**Execution result:**
+- Total tests: 9
+- Passed: 9
+- Failed: 0
 
-## Available Scripts
+## Key Learnings
 
-| Command | Purpose |
-|---|---|
-| `npm test` | Runs the complete Playwright test suite |
-| `npm run check` | Checks the project setup and API connectivity |
+- Applying automation gates before selecting test cases.
+- Writing test-design notes before implementation.
+- Using Page Object Model for UI automation.
+- Using Playwright's request fixture for API testing.
+- Verifying API data beyond status codes.
+- Avoiding fixed waits and reducing flaky tests.
+- Using Playwright traces to diagnose failures.
+- Cleaning up test data after API tests.
 
-## Security
-
-Never commit `.env` or expose passwords, API keys, or access tokens. The `.env` file is excluded through `.gitignore`.

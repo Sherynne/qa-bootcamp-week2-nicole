@@ -1,16 +1,10 @@
-import { defineConfig, devices } from "@playwright/test";
-import "dotenv/config";
+import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: "./tests",
-  reporter: "list",
+  testDir: './tests',
   use: {
-    baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
+    baseURL: 'https://practicesoftwaretesting.com',
+    // This app marks elements with data-test instead of data-testid
+    testIdAttribute: 'data-test',
   },
-  projects: [
-    {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
-    },
-  ],
 });
